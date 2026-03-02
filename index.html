@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do PWA</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifes.json">
+  <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+
+  <div class="container">
+    <h1>To-Do List PWA</h1>
+    <input type="text" id="taskInput" placeholder="Tambah tugas...">
+    <button onclick="addTask()">Tambah</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker terdaftar"))
+        .catch(err => console.log("SW gagal:", err));
+    }
+  </script>
+
+</body>
+</html>
